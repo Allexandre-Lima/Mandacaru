@@ -1,0 +1,18 @@
+# Dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Vercel e ambiente local
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+motion/

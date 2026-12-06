@@ -1,0 +1,101 @@
+/*
+ * Estilos globais do site Yggdrasil.
+ * - Tokens da marca (cores, fontes, espaçamentos) em :root. Use sempre as variáveis, nunca a cor solta.
+ * - Reset mínimo, tipografia .display, utilitários (.container, .sr-only, .skip, .reveal, .btn).
+ * - Cada componente tem o seu CSS ao lado (hero.css, navbar.css, sections.css).
+ *
+ * Pontos de quebra usados no projeto (mobile-first nas decisões, max-width nas regras):
+ *   ≤ 1000px  Sobre e Contato em uma coluna
+ *   ≤  900px  navbar vira menu; hero empilhado; Serviços vira trilho nativo (sem fixação)
+ *   ≤  800px  Forja em 2 colunas; grupos do Arsenal empilhados
+ *   ≤  600px  filme em 16:9
+ *   ≤  560px  Arsenal em 3 colunas regulares
+ *   ≤  520px  Processo vira linha do tempo vertical
+ * Alvos de toque: mínimo de 44×44px (WCAG 2.5.5).
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Yggdrasil — paleta oficial */
+  --obsidian: #171719;
+  --ivory: #f2f0ea;
+  --royal-gold: #c9a45b;
+  --graphite: #303033;
+  --gold-ink: #7f6120; /* dourado escuro para texto sobre marfim (contraste AA) */
+  --gold-light: #e8d29a;
+  /* nomes usados pelos componentes */
+  --navy: var(--obsidian);
+  --tq: var(--royal-gold);
+  --vi: var(--gold-ink);
+  --cy: var(--gold-light);
+  --gold: var(--royal-gold);
+  --bg: var(--ivory);
+  --ink: var(--obsidian);
+  --muted: #55534e;
+  --line: #d8d4c8;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: 'Inter', 'Inter Display', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
+  --pad: clamp(20px, 4.4vw, 64px);
+  --nav-h: 84px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); scroll-padding-top: 72px; }
+/* Com o ScrollSmoother ativo, quem suaviza é o GSAP: o CSS não pode suavizar de novo. */
+html.has-smoother { scroll-behavior: auto; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 0.94;
+}
+.container { padding-inline: var(--pad); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -60px; z-index: 100; background: var(--navy); color: #fff; padding: 12px 18px; min-height: 44px; border-radius: 999px; transition: top 0.2s; }
+.skip:focus { top: 16px; }
+:focus-visible { outline: 2px solid var(--vi); outline-offset: 3px; }
+
+/* Entrada ao rolar (componente Reveal): o atraso vem de --d. */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--navy);
+  color: #fff;
+  padding: 14px 22px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background 0.25s, transform 0.35s var(--ease);
+}
+.btn:hover { background: var(--tq); color: var(--navy); }
+.btn svg { transition: transform 0.35s var(--ease); }
+.btn:hover svg { transform: translate(2px, -2px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
