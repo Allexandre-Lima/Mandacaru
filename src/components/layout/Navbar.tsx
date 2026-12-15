@@ -44,8 +44,11 @@ export function Navbar() {
   return (
     <header className={`nav ${scrolled || open ? 'nav--solid' : ''}`}>
       <div className="nav__bar container">
-        <a href="#inicio" className="nav__logo" aria-label="Yggdrasil — início">
-          <img src="/brand/y-obsidiana.webp" alt="" width="29" height="36" />
+        <a href="#inicio" className="nav__logo" aria-label="Mandacaru, estúdio de criação: início">
+          <img src="/marca/monograma.png" alt="" width="34" height="34" />
+          <span className="nav__word" aria-hidden="true">
+            Mandacaru <em className="accent">estúdio de criação</em>
+          </span>
         </a>
 
         {/* Desktop: links em linha */}

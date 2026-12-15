@@ -22,23 +22,23 @@ export const SITE_URL: string = import.meta.env.VITE_SITE_URL
 
 export const SITE = {
   url: SITE_URL,
-  name: 'Yggdrasil Digital Creative Studio',
+  name: 'Mandacaru Estúdio de Criação',
   /** Até ~60 caracteres: aparece como título azul no Google. */
-  title: 'Yggdrasil · Sites, aplicações e automação com IA para todo o Brasil',
+  title: 'Mandacaru · Estúdio de criação: marca, sites e IA',
   /** Até ~155 caracteres: o resumo cinza embaixo do título no Google. */
   description:
-    'Estúdio digital de Curitiba que coloca empresas de todo o Brasil no mercado digital: sites, aplicações web, automações e soluções com IA, do pequeno ao grande negócio.',
+    'Estúdio de criação de Curitiba: identidade visual, motion, sites, aplicações e automações com IA para marcas de todo o Brasil, do pequeno ao grande negócio.',
   /** Imagem de 1200×630 usada no WhatsApp, Instagram, LinkedIn e afins. */
-  ogImage: '/og/yggdrasil-og.jpg',
+  ogImage: '/og/mandacaru-og.jpg',
   locale: 'pt_BR',
-  themeColor: '#171719',
+  themeColor: '#171513',
 } as const
 
 export const BUSINESS = {
-  name: 'Yggdrasil Digital Creative Studio',
-  alternateName: 'Yggdrasil',
-  slogan: 'Criatividade digital com raízes.',
-  founder: { name: 'Alexandre Lima', jobTitle: 'Fundador e desenvolvedor' },
+  name: 'Mandacaru Estúdio de Criação',
+  alternateName: 'Mandacaru',
+  slogan: 'Design que floresce onde ninguém espera.',
+  founder: { name: 'Alexandre Lima', jobTitle: 'Fundador e diretor criativo' },
   email: CONTACT.email,
   /** Formato internacional E.164, exigido pelo schema.org. */
   telephone: '+5541984912321',
@@ -54,6 +54,8 @@ export const BUSINESS = {
   areaServed: 'Brasil',
   sameAs: CONTACT.socials.map((s) => s.href),
   services: [
+    'Identidade visual',
+    'Motion design',
     'Criação de sites profissionais',
     'Aplicações web sob medida',
     'Automação de processos com n8n',
@@ -80,7 +82,7 @@ export function jsonLd() {
         slogan: BUSINESS.slogan,
         description: SITE.description,
         url: SITE_URL,
-        logo: `${SITE_URL}/brand/y-dourado.png`,
+        logo: `${SITE_URL}/marca/monograma.png`,
         image: `${SITE_URL}${SITE.ogImage}`,
         email: BUSINESS.email,
         telephone: BUSINESS.telephone,

@@ -1,7 +1,7 @@
 import type { FaqItem, Fact, Phase, Project, ProjectStatus, Service, ServiceStatus, SkillGroup, SkillStatus, Tool } from './types'
 
 /**
- * ÚNICO lugar para o conteúdo do site (fonte: Documento Mestre; marca Yggdrasil).
+ * ÚNICO lugar para o conteúdo do site (fonte: Documento Mestre e vídeo de apresentação; marca Mandacaru).
  * Para mudar textos, projetos, serviços ou contatos, edite só este arquivo: os componentes leem daqui.
  *
  * Regras de conteúdo:
@@ -27,13 +27,14 @@ export const NAV_ITEMS = [
 /** Botão de destaque da navbar. */
 export const NAV_CTA = { id: 'contato', label: 'Iniciar projeto' } as const
 
-/** Abertura. `title` é uma linha por item; a 2ª linha sai em dourado. */
+/** Abertura. `title` é uma linha por item; `accent` sai em serifa itálica (como no vídeo da marca). */
 export const HERO = {
-  eyebrow: 'Digital Creative Studio',
-  title: ['Criatividade', 'digital com', 'raízes.'],
-  lead: 'Sites, aplicações e automações com IA que colocam o seu negócio no mercado digital. Do pequeno ao grande, em todo o Brasil.',
+  eyebrow: 'Estúdio de criação',
+  title: ['Design que', 'floresce onde', 'ninguém espera.'],
+  accent: 'floresce',
+  lead: 'Identidade visual, motion, sites, aplicações e automações com IA para marcas que querem crescer onde parece difícil. Do pequeno ao grande, em todo o Brasil.',
   cta: { label: 'Ver projetos', href: '#projetos' },
-  stampText: 'Digital Creative Studio',
+  stampText: 'Mandacaru ✦ Estúdio de criação ✦ Curitiba',
   side: ['De Curitiba', 'para o Brasil'],
 }
 
@@ -46,7 +47,7 @@ export const PILLARS = [
 ] as const
 
 /** Texto que corre no letreiro da faixa "Forja". */
-export const TICKER = 'Digital Creative Studio'
+export const TICKER = 'Mandacaru · Estúdio de criação'
 
 /* ------------------------------------------------------------------ */
 /* Ferramentas (aplicação conforme o documento mestre)                 */
@@ -125,6 +126,38 @@ export const SERVICE_STATUS_LABEL = {
 /** Projetos do portfólio, na ordem do trilho. `image`, `demoUrl` e `repoUrl` são opcionais. */
 export const PROJECTS: Project[] = [
   {
+    id: 'fogo-facil',
+    name: 'Fogo Fácil',
+    category: 'Cliente · landing page',
+    summary:
+      'Landing page do carvão que já vem com acendedor: o saco e os drinks em 3D no navegador, preloader de pavio aceso e playlists para o churrasco.',
+    status: 'publicado',
+    tech: ['three.js', 'GSAP', 'Vercel'],
+    image: '/projetos/fogo-facil.webp',
+    demoUrl: 'https://fogo-facil.vercel.app/',
+  },
+  {
+    id: 'ste-severo',
+    name: 'Ste Severo',
+    category: 'Cliente · site de tatuadora',
+    summary:
+      'Site de uma tatuadora de fineline e botânica em Curitiba: portfólio com filtros, flashes disponíveis e orçamento em etapas que abre o WhatsApp.',
+    status: 'publicado',
+    tech: ['Next.js', 'GSAP', 'Vercel'],
+    image: '/projetos/ste-severo.webp',
+    demoUrl: 'https://ste-severo-site.vercel.app/',
+  },
+  {
+    id: 'sunshine-ink',
+    name: 'Sunshine Ink',
+    category: 'Cliente · estúdio de tatuagem',
+    summary: 'Site do estúdio de tatuagem de Leticia Cardoso, em Londrina: artistas, trabalhos e agendamento de sessão.',
+    status: 'publicado',
+    tech: ['Next.js', 'Site responsivo', 'Vercel'],
+    image: '/projetos/sunshine-ink.webp',
+    demoUrl: 'https://leticia-cardoso-tattoo.vercel.app/',
+  },
+  {
     id: 'eficiclima',
     name: 'Eficiclima',
     category: 'Cliente · site institucional',
@@ -149,25 +182,25 @@ export const PROJECT_STATUS_LABEL = {
 /* ------------------------------------------------------------------ */
 /* Sobre                                                               */
 /* ------------------------------------------------------------------ */
-/** Seção Sobre. `accentLine` é o índice da linha do título em dourado. */
+/** Seção Sobre. `accent` é a palavra do título em serifa itálica. */
 export const ABOUT = {
-  label: 'Sobre a Yggdrasil',
-  /** Título-manifesto, uma linha por item. */
-  title: ['A árvore', 'que liga', 'mundos.'],
-  accentLine: 2,
+  label: 'Sobre o Mandacaru',
+  /** Título-manifesto, uma linha por item (frase do vídeo de apresentação). */
+  title: ['O mandacaru', 'floresce onde', 'quase nada cresce.'],
+  accent: 'floresce',
   paragraphs: [
-    'Na mitologia nórdica, Yggdrasil é a árvore do mundo: suas raízes e seus galhos ligam os nove mundos. O estúdio nasceu dessa ideia. Conectar negócios que ainda não estão na internet ao mercado digital, com sites, aplicações, automações e inteligência artificial.',
-    'À frente está Alexandre Lima, fundador e desenvolvedor. Antes do código, ele trabalhou com operações, administração, atendimento e vendas. Por isso cada projeto começa pela rotina real da empresa, e não pela tela bonita.',
+    'O mandacaru é o cacto do sertão: raiz funda, guarda água para atravessar a seca e floresce onde quase nada cresce. O estúdio nasceu dessa ideia. Levar negócios que ainda não estão na internet para o mercado digital, com identidade visual, sites, aplicações, automações e inteligência artificial, mesmo quando o terreno parece seco.',
+    'À frente está Alexandre Lima, fundador e diretor criativo. Antes do código, ele trabalhou com operações, administração, atendimento e vendas. Por isso cada projeto começa pela rotina real da empresa, e não pela tela bonita.',
   ],
   /** Trechos destacados nos parágrafos (sublinhado dourado desenhado na rolagem). */
-  highlights: ['Yggdrasil é a árvore do mundo', 'nove mundos', 'Alexandre Lima', 'rotina real da empresa'],
-  principle: 'Raiz firme, galhos que crescem: primeiro a solução que funciona, depois tudo o que ela pode virar.',
-  signature: { name: 'Alexandre Lima', role: 'Fundador e desenvolvedor' },
+  highlights: ['floresce onde quase nada cresce', 'mesmo quando o terreno parece seco', 'Alexandre Lima', 'rotina real da empresa'],
+  principle: 'Raiz funda. Guarda o que importa. Atravessa a seca de pé.',
+  signature: { name: 'Alexandre Lima', role: 'Fundador e diretor criativo' },
   facts: [
-    { tree: 'Raízes', glyph: 'roots', big: 'Curitiba', small: 'Sede no Paraná' },
-    { tree: 'Tronco', glyph: 'trunk', big: 'Todo porte', small: 'Do pequeno ao grande negócio' },
-    { tree: 'Galhos', glyph: 'branches', big: 'Brasil', small: 'Atendimento em todo o país' },
-    { tree: 'Frutos', glyph: 'fruit', big: 'Web + IA', small: 'Sites, aplicações e automação' },
+    { tree: 'Raiz', glyph: 'roots', big: 'Curitiba', small: 'Sede no Paraná' },
+    { tree: 'Caule', glyph: 'trunk', big: 'Todo porte', small: 'Do pequeno ao grande negócio' },
+    { tree: 'Flor', glyph: 'branches', big: 'Brasil', small: 'Atendimento em todo o país' },
+    { tree: 'Fruto', glyph: 'fruit', big: 'Web + IA', small: 'Sites, aplicações e automação' },
   ] satisfies Fact[],
   education: [
     { title: 'Análise e Desenvolvimento de Sistemas', place: 'Estácio' },
@@ -237,12 +270,12 @@ export const SKILL_GROUPS: SkillGroup[] = [
 /* Processo (metodologia do documento mestre)                          */
 /* ------------------------------------------------------------------ */
 /**
- * Processo em 4 fases, nomeadas pelas partes da árvore (da raiz ao fruto).
+ * Processo em 4 fases, nomeadas pelas partes do mandacaru (da raiz ao fruto).
  * `time` é o prazo típico de um site institucional (até 7 dias no total); projetos maiores são combinados no diagnóstico.
  */
 export const PROCESS: Phase[] = [
   {
-    tree: 'Raízes',
+    tree: 'Raiz',
     title: 'Entender',
     text: 'Conversa sobre o negócio, o público e o problema a resolver.',
     you: 'Conta como a empresa funciona hoje',
@@ -250,7 +283,7 @@ export const PROCESS: Phase[] = [
     time: '1 dia',
   },
   {
-    tree: 'Tronco',
+    tree: 'Caule',
     title: 'Planejar',
     text: 'Estrutura, conteúdo e o caminho de cada visitante até o contato.',
     you: 'Aprova a estrutura e os textos',
@@ -258,7 +291,7 @@ export const PROCESS: Phase[] = [
     time: '1 a 2 dias',
   },
   {
-    tree: 'Galhos',
+    tree: 'Flor',
     title: 'Construir',
     text: 'Código organizado, testes no celular e no computador e SEO desde o início.',
     you: 'Acompanha as prévias e pede ajustes',
@@ -266,7 +299,7 @@ export const PROCESS: Phase[] = [
     time: '2 a 3 dias',
   },
   {
-    tree: 'Frutos',
+    tree: 'Fruto',
     title: 'Entregar',
     text: 'Publicação, domínio, Google e documentação para o negócio seguir crescendo.',
     you: 'Valida a versão final',
@@ -278,8 +311,8 @@ export const PROCESS: Phase[] = [
 /** Perguntas frequentes: seção visível (FAQ) e dados estruturados FAQPage para o Google e as IAs. */
 export const FAQ: FaqItem[] = [
   {
-    q: 'O que a Yggdrasil faz?',
-    a: 'Cria sites, aplicações web, automações e soluções com inteligência artificial para empresas que querem entrar ou crescer no mercado digital.',
+    q: 'O que o Mandacaru faz?',
+    a: 'É um estúdio de criação: identidade visual, motion, sites, aplicações web, automações e soluções com inteligência artificial para empresas que querem entrar ou crescer no mercado digital.',
   },
   {
     q: 'Vocês atendem fora de Curitiba?',
@@ -308,17 +341,19 @@ export const FAQ: FaqItem[] = [
  * WhatsApp com DDI, em qualquer formato: '+55 11 91234-5678'.
  */
 export const CONTACT = {
-  title: ['Vamos criar', 'algo único juntos.'],
+  title: ['Bora tirar sua marca', 'do papel?'],
+  /** Palavra do título em serifa itálica. */
+  accent: 'papel?',
   email: 'alexandrelimacost@gmail.com' as string,
   whatsapp: '+55 41 98491-2321' as string,
   /** Mensagem que já vem escrita quando a pessoa abre o WhatsApp pelo site. */
-  whatsappMessage: 'Olá, Alexandre! Vim pelo site da Yggdrasil e quero conversar sobre um projeto.',
+  whatsappMessage: 'Olá, Alexandre! Vim pelo site do Mandacaru e quero conversar sobre um projeto.',
   /** Endereço exibido em duas linhas (rua e bairro / cidade). Vazio = oculto. */
   address: { street: 'Rua Fortaleza, 638 · Cajuru', city: 'Curitiba, PR' },
   /** Redes sociais; `icon` escolhe o desenho em SocialIcon. */
   socials: [
-    { label: 'Instagram', handle: '@st.yggdrasil', icon: 'instagram', href: 'https://www.instagram.com/st.yggdrasil/' },
-    { label: 'TikTok', handle: '@cod.pirata', icon: 'tiktok', href: 'https://www.tiktok.com/@cod.pirata' },
+    { label: 'Instagram', handle: '@stc.mandacaru', icon: 'instagram', href: 'https://www.instagram.com/stc.mandacaru/' },
+    { label: 'TikTok', handle: '@stc.mandacaru', icon: 'tiktok', href: 'https://www.tiktok.com/@stc.mandacaru' },
   ] as { label: string; handle: string; icon: 'instagram' | 'tiktok'; href: string }[],
 }
 

@@ -1,4 +1,5 @@
 import { CONTACT, SHOW_PLACEHOLDERS, whatsappLink } from '../../data/site'
+import { withAccent } from '../ui/Accent'
 import { ArrowUpRight } from '../ui/Icons'
 import { Reveal } from '../ui/Reveal'
 import { SocialIcon } from '../ui/SocialIcon'
@@ -9,7 +10,7 @@ const external = { target: '_blank', rel: 'noopener noreferrer' } as const
 /**
  * Contato: chamada final, logotipo e canais.
  *
- * - O cartão dourado "Vamos criar algo único juntos" inteiro é um link para o WhatsApp,
+ * - O cartão terracota "Bora tirar sua marca do papel?" inteiro é um link para o WhatsApp,
  *   com a mensagem pronta de CONTACT.whatsappMessage (área de clique grande, ótima no celular).
  * - Canais e redes com ícone + texto: o texto continua legível e clicável para quem não reconhece o ícone.
  * - Cada canal só aparece se estiver preenchido em CONTACT (src/data/site.ts); com
@@ -28,7 +29,7 @@ export function Contact() {
               <h2 id="contato-titulo" className="display">
                 {CONTACT.title[0]}
                 <br />
-                {CONTACT.title[1]}
+                {withAccent(CONTACT.title[1], CONTACT.accent)}
               </h2>
               <span className="contact__go" aria-hidden="true">
                 <ArrowUpRight />
@@ -39,14 +40,20 @@ export function Contact() {
               <h2 id="contato-titulo" className="display">
                 {CONTACT.title[0]}
                 <br />
-                {CONTACT.title[1]}
+                {withAccent(CONTACT.title[1], CONTACT.accent)}
               </h2>
             </div>
           )}
         </Reveal>
 
         <Reveal delay={0.1} className="contact__logo">
-          <img src="/brand/logo-horizontal-marfim.webp" alt="Yggdrasil — Digital Creative Studio" width="1200" height="332" loading="lazy" />
+          <img className="contact__art" src="/marca/cacto-arco.webp" alt="" width="480" height="611" loading="lazy" />
+          <p className="contact__word">
+            Mandacaru
+            <span>
+              estúdio de <em className="accent">criação</em>
+            </span>
+          </p>
         </Reveal>
 
         <Reveal delay={0.2} className="contact__info">
@@ -93,9 +100,9 @@ export function Contact() {
             {CONTACT.socials.length
               ? CONTACT.socials.map((s) => (
                   <li key={s.label}>
-                    <a href={s.href} {...external} className="contact__link" aria-label={`Yggdrasil no ${s.label}`}>
+                    <a href={s.href} {...external} className="contact__link" aria-label={`Mandacaru no ${s.label}`}>
                       <SocialIcon name={s.icon} />
-                      <span>Yggdrasil</span>
+                      <span>{s.handle}</span>
                     </a>
                   </li>
                 ))

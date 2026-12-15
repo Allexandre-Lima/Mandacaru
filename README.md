@@ -1,4 +1,4 @@
-# Yggdrasil — Digital Creative Studio (site oficial)
+# Mandacaru — estúdio de criação (site oficial)
 
 Site de página única (one-page) do estúdio, em português.
 React 18 + Vite + TypeScript, CSS próprio por componente (Tailwind só para a base) e **GSAP** para movimento e rolagem.
@@ -10,7 +10,6 @@ npm install      # instala as dependências
 npm run dev      # servidor de desenvolvimento em http://localhost:5173
 npm run build    # checa os tipos, gera dist/ e pré-renderiza o HTML com o SEO (ver abaixo)
 npm run preview  # serve a pasta dist/ para conferir o build
-npm run motion   # (opcional) exporta o motion da marca em MP4 1920×1080 com a trilha
 ```
 
 Requer Node 18 ou mais novo.
@@ -43,7 +42,6 @@ src/
 ├─ main.tsx                 entrada: monta o App e os estilos globais
 ├─ App.tsx                  ordem das seções; navbar fora da rolagem suave
 ├─ lib/gsap.ts              ponto único do GSAP: plugins registrados e media queries (MEDIA)
-├─ lib/soundtrack.ts        trilha do motion, gerada em código (Web Audio)
 ├─ data/
 │  ├─ site.ts               todo o conteúdo
 │  └─ types.ts              tipos do conteúdo
@@ -58,7 +56,7 @@ src/
 │  ├─ layout/               Navbar, Footer, SmoothScroll (ScrollSmoother)
 │  ├─ hero/                 Hero (linha do tempo GSAP) e Stamp (carimbo)
 │  ├─ sections/             StatsBand, Projects, Services, About (+ AboutFacts), Skills, Process,
-│  │                        BrandMotion (motion da marca), Faq, Contact
+│  │                        BrandVideo (vídeo de apresentação), Faq, Contact
 │  ├─ services/             ServiceScene: as 5 cenas animadas dos serviços
 │  └─ ui/                   Reveal, ScrambleText, ToolIcon, SkillGlyph, Icons, glow
 └─ styles/base.css          tokens da marca, reset e utilitários
@@ -76,7 +74,7 @@ GSAP 3 e todos os plugins são gratuitos, inclusive para uso comercial. Tudo é 
 - **Cenas dos serviços** (`services/ServiceScene.tsx`): cada serviço tem uma pequena tela em traço dourado (site, editor, fluxo de automação, jogo, prancheta). Ela se monta ao entrar na tela (DrawSVG) e depois segue viva num ciclo sutil (MotionPath, cursor, personagem); pausa fora da tela (IntersectionObserver).
 - **Sobre** (`About.tsx` e `AboutFacts.tsx`): título letra a letra por máscara (SplitText), retrato abrindo como cortina, linha de "seiva" que cresce com a rolagem, parágrafos linha a linha com sublinhado dourado nos trechos-chave, princípio que acende palavra por palavra e nome decodificado. A faixa de fatos mostra as quatro partes da árvore e acende com a seiva.
 - **Processo** (`Process.tsx`): rota dourada da raiz ao fruto, com `scrub`; cada fase acende quando a rota chega nela.
-- **Motion da marca** (`BrandMotion.tsx`): "Da semente ao fruto", 46 s em código (ver abaixo).
+- **Vídeo de apresentação** (`BrandVideo.tsx`): toca mudo quando entra na tela (ver abaixo).
 - **Projetos** (`Projects.tsx`): trilho nativo com snap, arrastar com o mouse, setas, contador e progresso.
 - **Habilidades** (`Skills.tsx`): ícones em silhueta que a lanterna do cursor acende; legendas "decodificadas".
 - **Entradas ao rolar**: componente `Reveal` (IntersectionObserver + CSS), leve e sem GSAP.
@@ -89,16 +87,14 @@ Boas práticas seguidas:
 - `gsap.matchMedia` separa desktop, toque e movimento reduzido.
 - Diretrizes de Emil Kowalski: cada animação tem um papel (principal, apoio, decoração), curvas próprias, nada nasce de `scale(0)`, e com movimento reduzido só a opacidade muda.
 
-## Motion da marca ("Da semente ao fruto")
+## Vídeo de apresentação
 
-Substitui o antigo vídeo da logo. É feito em código (SVG + GSAP), então é leve, nítido em qualquer tela e os textos são lidos pelo Google e pelas IAs.
+A seção "O estúdio em 30 segundos" (`BrandVideo.tsx`) mostra `public/video/apresentacao-mandacaru.mp4` (30 s, 1920×1080, H.264, sem áudio), com a capa `public/video/apresentacao-capa.webp`.
 
-- **Roteiro (46 s):** Semente → Raízes (entender) → Tronco (desenha o Y da marca) → Galhos (os 5 serviços acendem) → Frutos (resultados) → Assinatura (logo, frase e botão do WhatsApp). Tempos em `SCENE_TIMES` (`src/lib/soundtrack.ts`).
-- **Vitrine:** roda em silêncio e em loop enquanto a seção está na tela (navegadores não deixam tocar som sozinho).
-- **Assistir com som:** recomeça do início com a trilha. Nesse modo o relógio do áudio comanda a animação, então imagem e som nunca se separam. Há pausar, silenciar e recomeçar.
-- **Trilha:** gerada com Web Audio (acordes por cena, impactos graves nas viradas, sinos quando os serviços acendem). Para usar uma música própria, crie outro objeto com a interface `Soundtrack` (por exemplo, com um `<audio>`); a animação não muda.
-- **MP4 para redes:** `npm run motion` gera `motion/yggdrasil-motion.mp4` (1920×1080, 30 fps, com a trilha), quadro a quadro a partir da mesma animação. Precisa de `npx playwright install chromium` e do `ffmpeg` instalados (uma vez só). Para usar um Chrome já instalado, defina `CHROME_PATH`.
-- **Movimento reduzido:** mostra só a assinatura, parada.
+- O arquivo só baixa quando a pessoa chega perto da seção (`preload="none"`).
+- Toca mudo e em loop enquanto ao menos metade do vídeo está na tela; pausa ao sair.
+- Com movimento reduzido nada toca sozinho; os controles nativos ficam disponíveis.
+- Para trocar o vídeo, substitua o MP4 (H.264 para tocar em todos os navegadores) e a capa.
 
 ## Responsividade
 
@@ -107,7 +103,6 @@ Substitui o antigo vídeo da logo. É feito em código (SVG + GSAP), então é l
 | ≤ 1000px | Sobre e Contato em uma coluna |
 | ≤ 900px | Navbar vira menu; hero empilhado; Serviços vira trilho nativo |
 | ≤ 800px | Forja em 2 colunas; grupos do Arsenal empilhados |
-| ≤ 700px | Motion da marca em palco + legenda abaixo |
 | ≤ 560px | Arsenal em grade regular de 3 colunas |
 | ≤ 520px | Processo vira linha do tempo vertical |
 
@@ -119,8 +114,8 @@ Observação: o utilitário `.container` do Tailwind está desligado em `tailwin
 
 - **HTML pré-renderizado:** `npm run build` gera o site, depois um bundle de servidor (`src/entry-server.tsx`) e roda `scripts/prerender.mjs`, que grava o conteúdo pronto dentro do `index.html`. Google e robôs de IA leem tudo sem executar JavaScript; no navegador o React só "hidrata" esse HTML.
 - **Dados em um lugar:** `src/data/seo.ts` (título, descrição, empresa, fundador, endereço, serviços). O script escreve no `<head>` o canônico, Open Graph/Twitter e o JSON-LD (ProfessionalService, Person, WebSite e FAQPage), e gera `robots.txt`, `sitemap.xml` e `llms.txt`.
-- **Endereço do site:** na Vercel é preenchido sozinho (`VERCEL_PROJECT_PRODUCTION_URL`). Com domínio próprio, crie a variável de ambiente `SITE_URL` (ex.: `https://yggdrasil.com.br`) na Vercel e faça um novo deploy.
-- **Imagem de compartilhamento:** `public/og/yggdrasil-og.jpg` (1200×630).
+- **Endereço do site:** na Vercel é preenchido sozinho (`VERCEL_PROJECT_PRODUCTION_URL`). Com domínio próprio, crie a variável de ambiente `SITE_URL` (ex.: `https://mandacaru.com.br`) na Vercel e faça um novo deploy.
+- **Imagem de compartilhamento:** `public/og/mandacaru-og.jpg` (1200×630, o cartão final do vídeo).
 - Mantenha nome, endereço e telefone iguais no site, no Perfil da Empresa no Google e nas redes.
 
 ## Acessibilidade
@@ -130,15 +125,19 @@ Observação: o utilitário `.container` do Tailwind está desligado em `tailwin
 - Ícones decorativos com `aria-hidden`; estágios das habilidades lidos por texto oculto (`.sr-only`).
 - `prefers-reduced-motion`: sem deslocamentos, sem rolagem suave, lanterna parada no rosto.
 
-## Identidade (Yggdrasil)
+## Identidade (Mandacaru)
 
-Paleta: Obsidian Black `#171719`, Ivory White `#F2F0EA`, Royal Gold `#C9A45B` (destaque), Graphite `#303033`. Tokens em `src/styles/base.css` (`--obsidian`, `--ivory`, `--royal-gold`, `--graphite`; `--gold-ink` é o dourado escuro para texto sobre marfim). Os nomes antigos (`--navy`, `--tq`, `--vi`, `--cy`) apontam para esses tokens.
+A mesma do vídeo de apresentação. Posicionamento: "Design que floresce onde ninguém espera." Manifesto: "O mandacaru floresce onde quase nada cresce. Raiz funda. Guarda o que importa. Atravessa a seca de pé."
+
+- **Paleta:** preto `#171513`, papel `#E9DDC5`, terracota `#C66A43`, ouro `#C9A45B`, cinza `#B9AD97`. Tokens em `src/styles/base.css` (`--preto`, `--papel`, `--terra`, `--ouro`, `--cinza`; `--terra-ink` é a terracota escura para texto sobre o papel). Os nomes antigos (`--navy`, `--tq`, `--vi`, `--cy`, `--ivory`…) apontam para esses tokens.
+- **Tipografia:** Barlow Condensed nos títulos, Barlow no texto e Crimson Text itálico na palavra de destaque (classe `.accent`, helper `withAccent` em `components/ui/Accent.tsx`).
+- **Grafismo:** hachura diagonal (`--hatch`, `--hatch-light`) e o cacto em xilogravura.
 
 ## Assets (`public/`)
 
-- `brand/y-*.png`, `logo-horizontal-*.png`, `logo-vertical-*.png`: extraídos dos JPEGs oficiais, em marfim, obsidiana e dourado. **Provisórios**: trocar pelos SVG/PNG transparentes oficiais quando houver.
-- `brand/circuito-claro.webp` / `circuito-escuro.webp`: textura de circuito inspirada no filme da marca.
-- `brand/*.webp`: versões leves do símbolo e do logo usadas no site (os PNG ficam como originais).
+- `marca/monograma.png`: o M da marca (logo da navbar, rodapé e JSON-LD); `favicon.png` e `marca/apple-touch-icon.png` saem dele.
+- `marca/cacto-arco.webp`: cacto em xilogravura (traço papel com fundo transparente), recortado do vídeo. **Provisório**: trocar pelo arquivo vetorial original quando houver.
+- `projetos/*.webp`: capturas dos sites publicados.
 - `icons/*.svg`: logotipos das ferramentas (Simple Icons CC0; ChatGPT via Font Awesome CC BY 4.0). Licenças em `icons/LICENCAS.md`. O Google Flow usa um ícone de vídeo (não há logotipo no Devicon).
 - `hero/retrato.webp`: retrato do fundador (recorte).
 

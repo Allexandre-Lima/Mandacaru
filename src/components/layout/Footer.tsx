@@ -8,8 +8,8 @@ export function Footer() {
 
   return (
     <footer className="footer container">
-      <img src="/brand/y-obsidiana.webp" alt="Yggdrasil" width="24" height="30" />
-      <span>© {year} Yggdrasil Digital Creative Studio. Todos os direitos reservados.</span>
+      <img src="/marca/monograma.png" alt="Mandacaru" width="28" height="28" />
+      <span>© {year} Mandacaru Estúdio de Criação. Todos os direitos reservados.</span>
       <a href="#inicio">Voltar ao topo ↑</a>
     </footer>
   )

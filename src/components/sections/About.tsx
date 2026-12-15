@@ -2,6 +2,7 @@ import { Fragment, useRef, type ReactNode } from 'react'
 import { ABOUT } from '../../data/site'
 import { gsap, MEDIA, SCRAMBLE_CHARS, SplitText, useGSAP } from '../../lib/gsap'
 import { AboutFacts } from './AboutFacts'
+import { withAccent } from '../ui/Accent'
 
 /**
  * Destaca, dentro de um parágrafo, os trechos de ABOUT.highlights com <mark> (sublinhado dourado).
@@ -159,10 +160,8 @@ export function About() {
       <div className="about__head">
         <span className="about__label">{ABOUT.label}</span>
         <h2 id="sobre-titulo" className="display about__title">
-          {ABOUT.title.map((line, i) => (
-            <span key={line} className={i === ABOUT.accentLine ? 'is-accent' : ''}>
-              {line}{' '}
-            </span>
+          {ABOUT.title.map((line) => (
+            <span key={line}>{withAccent(line, ABOUT.accent)} </span>
           ))}
         </h2>
       </div>
@@ -171,7 +170,7 @@ export function About() {
         <figure className="about__photo">
           <span className="about__panel" aria-hidden="true" />
           <div className="about__photo-inner">
-            <img src="/hero/retrato.webp" alt={`${ABOUT.signature.name}, ${ABOUT.signature.role.toLowerCase()} da Yggdrasil`} width="1086" height="1448" loading="lazy" />
+            <img src="/hero/retrato.webp" alt={`${ABOUT.signature.name}, ${ABOUT.signature.role.toLowerCase()} do Mandacaru`} width="1086" height="1448" loading="lazy" />
           </div>
           <figcaption className="about__tag">
             <b>{ABOUT.signature.name}</b> · Curitiba, PR

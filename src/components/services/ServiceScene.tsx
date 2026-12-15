@@ -345,7 +345,7 @@ const games: SceneFactory = (q) => {
 /* ------------------------------------------------------------------ */
 /* Design: formas soltas se organizam numa peça; a seleção passeia      */
 /* ------------------------------------------------------------------ */
-const PALETTE = ['#C9A45B', '#E8D29A', '#7F6120', '#303033', '#F2F0EA']
+const PALETTE = ['#C9A45B', '#E8D29A', '#7F6120', '#2a2622', '#e9ddc5']
 
 function DesignArt() {
   return (

@@ -1,5 +1,5 @@
 /*
- * Estilos globais do site Yggdrasil.
+ * Estilos globais do site Mandacaru (estúdio de criação).
  * - Tokens da marca (cores, fontes, espaçamentos) em :root. Use sempre as variáveis, nunca a cor solta.
  * - Reset mínimo, tipografia .display, utilitários (.container, .sr-only, .skip, .reveal, .btn).
  * - Cada componente tem o seu CSS ao lado (hero.css, navbar.css, sections.css).
@@ -18,26 +18,38 @@
 @tailwind utilities;
 
 :root {
-  /* Yggdrasil — paleta oficial */
-  --obsidian: #171719;
-  --ivory: #f2f0ea;
-  --royal-gold: #c9a45b;
-  --graphite: #303033;
-  --gold-ink: #7f6120; /* dourado escuro para texto sobre marfim (contraste AA) */
-  --gold-light: #e8d29a;
+  /* Mandacaru — paleta oficial (a mesma do vídeo de apresentação) */
+  --preto: #171513;
+  --papel: #e9ddc5;
+  --terra: #c66a43;
+  --ouro: #c9a45b;
+  --cinza: #b9ad97;
+  --terra-ink: #9a4a27; /* terracota escura para texto sobre papel (contraste AA) */
+  --papel-claro: #f4ecdc; /* cartões sobre o papel */
+  --gold-light: #e3c98a; /* dourado claro para detalhes sobre o preto */
+  /* apelidos dos nomes antigos, ainda usados em alguns componentes */
+  --obsidian: var(--preto);
+  --ivory: var(--papel);
+  --graphite: #2a2622;
+  --gold-ink: var(--terra-ink);
   /* nomes usados pelos componentes */
-  --navy: var(--obsidian);
-  --tq: var(--royal-gold);
-  --vi: var(--gold-ink);
-  --cy: var(--gold-light);
-  --gold: var(--royal-gold);
-  --bg: var(--ivory);
-  --ink: var(--obsidian);
-  --muted: #55534e;
-  --line: #d8d4c8;
+  --navy: var(--preto);
+  --tq: var(--terra);
+  --vi: var(--terra-ink);
+  --cy: var(--ouro);
+  --gold: var(--ouro);
+  --bg: var(--papel);
+  --ink: var(--preto);
+  --muted: #5b5245;
+  --line: #d2c4a6;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --font-display: 'Inter', 'Inter Display', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
+  /* Títulos em Barlow Condensed; destaque em Crimson Text itálico; texto corrido em Barlow. */
+  --font-display: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --font-serif: 'Crimson Text', Georgia, serif;
+  --font-mono: 'Barlow', system-ui, sans-serif;
+  /* Hachura diagonal da marca (os quadrados listrados do vídeo) */
+  --hatch: repeating-linear-gradient(-45deg, rgba(23,21,19,.5) 0 2px, transparent 2px 11px);
+  --hatch-light: repeating-linear-gradient(-45deg, rgba(233,221,197,.5) 0 1.5px, transparent 1.5px 12px);
   --pad: clamp(20px, 4.4vw, 64px);
   --nav-h: 84px;
 }
@@ -51,7 +63,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -63,11 +75,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .display {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: -0.035em;
-  line-height: 0.94;
+  letter-spacing: -0.005em;
+  line-height: 0.92;
 }
+/* Palavra de destaque (como "floresce" no vídeo): serifa itálica, sem caixa-alta. */
+.accent { font-family: var(--font-serif); font-style: italic; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--vi); }
 .container { padding-inline: var(--pad); }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 .skip { position: fixed; left: 16px; top: -60px; z-index: 100; background: var(--navy); color: #fff; padding: 12px 18px; min-height: 44px; border-radius: 999px; transition: top 0.2s; }
@@ -91,7 +105,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-transform: uppercase;
   transition: background 0.25s, transform 0.35s var(--ease);
 }
-.btn:hover { background: var(--tq); color: var(--navy); }
+.btn:hover { background: var(--tq); color: var(--preto); }
 .btn svg { transition: transform 0.35s var(--ease); }
 .btn:hover svg { transform: translate(2px, -2px); }
 

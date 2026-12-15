@@ -1,12 +1,12 @@
 import { HERO } from '../../data/site'
 
 /**
- * Carimbo circular do hero: texto em órbita (SVG textPath) e o Y da marca no centro.
+ * Carimbo circular do hero: texto em órbita (SVG textPath) e o cacto em xilogravura no centro.
  * Decorativo (aria-hidden): o mesmo texto já aparece no eyebrow do hero.
  */
 export function Stamp() {
   // Repetido 2× para fechar a volta; textLength força o texto a ocupar exatamente o círculo
-  const text = `${HERO.stampText.toUpperCase()} • `.repeat(2)
+  const text = `${HERO.stampText.toUpperCase()} ✦ `.repeat(2)
   return (
     <div className="stamp" aria-hidden="true">
       <svg className="stamp__ring" viewBox="0 0 150 150">
@@ -19,7 +19,7 @@ export function Stamp() {
           </textPath>
         </text>
       </svg>
-      <img className="stamp__art" src="/brand/y-obsidiana.webp" alt="" width="161" height="200" />
+      <img className="stamp__art" src="/marca/cacto-arco.webp" alt="" width="480" height="611" />
     </div>
   )
 }

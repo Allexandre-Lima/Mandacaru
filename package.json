@@ -1,13 +1,12 @@
 {
-  "name": "yggdrasil-site",
+  "name": "mandacaru-site",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist/.ssr --emptyOutDir false && node scripts/prerender.mjs",
-    "preview": "vite preview",
-    "motion": "node scripts/render-motion.mjs"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

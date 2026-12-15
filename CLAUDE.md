@@ -1,4 +1,4 @@
-# Yggdrasil — site oficial
+# Mandacaru — site oficial (estúdio de criação)
 
 Site one-page em português: React 18 + Vite + TypeScript, CSS por componente (Tailwind só na base) e GSAP.
 Arquitetura, animações, SEO e assets estão no `README.md`. Leia antes de mudanças grandes.
@@ -9,7 +9,6 @@ Arquitetura, animações, SEO e assets estão no `README.md`. Leia antes de muda
 npm run dev      # http://localhost:5173
 npm run build    # tsc + build + SSR + pré-renderização (use para validar mudanças)
 npm run preview  # serve dist/
-npm run motion   # exporta o MP4 da marca (precisa de playwright chromium e ffmpeg)
 ```
 
 ## Regras

@@ -3,17 +3,17 @@ import { ABOUT } from '../../data/site'
 import type { Fact } from '../../data/types'
 import { gsap, MEDIA, SCRAMBLE_CHARS, ScrollTrigger, useGSAP } from '../../lib/gsap'
 
-/** Ícones de traço de cada parte da árvore (24×24, desenhados com stroke para o efeito de "traçar"). */
+/** Ícones de traço de cada parte do mandacaru (24×24, desenhados com stroke para o efeito de "traçar"). */
 const GLYPHS: Record<Fact['glyph'], string> = {
   roots: 'M12 3v8 M12 11c0 4-4 5-7 9 M12 11c0 4 4 5 7 9 M12 11v10 M8.5 16.5l-3 1 M15.5 16.5l3 1',
-  trunk: 'M9 21c1-5 1-11 0-17 M15 21c-1-5-1-11 0-17 M9 9h6 M9 15h6 M6 21h12',
-  branches: 'M12 21V9 M12 15l-6-6 M12 12l6-6 M6 9V5 M18 6h-3 M12 9l-3-5 M12 9l3-5',
+  trunk: 'M9 21V7a3 3 0 0 1 6 0v14 M12 6v15 M9 11l-2-1 M15 11l2-1 M9 16l-2-1 M15 16l2-1 M6 21h12',
+  branches: 'M12 21v-8 M12 13c-3 0-6-2-6-6c2 0 4 1 6 3c2-2 4-3 6-3c0 4-3 6-6 6 M12 10V4 M9.5 6.5L12 4l2.5 2.5',
   fruit: 'M12 9a6 6 0 1 1 0 12a6 6 0 1 1 0-12 M12 9V4 M12 6c1.6-2 3.6-2.4 5-1.6 M9 15a3 3 0 0 1 3-3',
 }
 
 /**
- * Faixa "Os quatro mundos": os fatos do Sobre lidos como partes da Yggdrasil
- * (Raízes, Tronco, Galhos, Frutos), na mesma ordem das fases do Processo.
+ * Faixa de fatos: os fatos do Sobre lidos como partes do mandacaru
+ * (Raiz, Caule, Flor, Fruto), na mesma ordem das fases do Processo.
  *
  * Movimento (GSAP):
  * - Uma linha dourada (a seiva) atravessa a faixa conforme a rolagem (`scrub`), e cada célula
@@ -92,7 +92,7 @@ export function AboutFacts() {
     <div ref={rootRef} className="facts">
       <div className="facts__glow" aria-hidden="true" />
       <div className="facts__sap" aria-hidden="true" />
-      <ul className="facts__list" aria-label="A Yggdrasil em poucas palavras">
+      <ul className="facts__list" aria-label="O Mandacaru em poucas palavras">
         {ABOUT.facts.map((f, i) => (
           <li key={f.big} className="facts__cell">
             <span className="facts__node" aria-hidden="true" />

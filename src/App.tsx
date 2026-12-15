@@ -1,5 +1,5 @@
 /**
- * Estrutura da página única (one-page) do Yggdrasil.
+ * Estrutura da página única (one-page) do Mandacaru.
  *
  * Ordem das camadas:
  * 1. Link "Pular para o conteúdo" e Navbar: ficam FORA do SmoothScroll porque são fixos na tela.
@@ -14,7 +14,7 @@ import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import { About } from './components/sections/About'
-import { BrandMotion } from './components/sections/BrandMotion'
+import { BrandVideo } from './components/sections/BrandVideo'
 import { Contact } from './components/sections/Contact'
 import { Faq } from './components/sections/Faq'
 import { Process } from './components/sections/Process'
@@ -40,7 +40,7 @@ export default function App() {
           <About />
           <Skills />
           <Process />
-          <BrandMotion />
+          <BrandVideo />
           <Faq />
           <Contact />
         </main>

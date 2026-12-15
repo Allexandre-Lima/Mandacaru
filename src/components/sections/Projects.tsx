@@ -92,7 +92,7 @@ export function Projects() {
     <section id="projetos" className="section projects">
       <Reveal className="projects__head container">
         <h2 className="display section__title">
-          Projetos em <em>destaque</em>
+          Projetos que <em>florescem</em>
         </h2>
         {hasNav && (
           <div className="rail-ctrl">

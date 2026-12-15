@@ -79,9 +79,9 @@ export interface Project {
   repoUrl?: string
 }
 
-/** Fase do processo de trabalho (seção Processo), nomeada pelas partes da árvore. */
+/** Fase do processo de trabalho (seção Processo), nomeada pelas partes do mandacaru. */
 export interface Phase {
-  /** Parte da árvore: Raízes, Tronco, Galhos, Frutos. */
+  /** Parte do mandacaru: Raiz, Caule, Flor, Fruto. */
   tree: string
   /** Verbo da fase: Entender, Planejar… */
   title: string
@@ -96,7 +96,7 @@ export interface Phase {
 
 /** Fato curto da faixa do Sobre (ex.: "Curitiba" / "Sede no Paraná"). */
 export interface Fact {
-  /** Parte da árvore que o fato representa (identidade Yggdrasil). */
+  /** Parte do mandacaru que o fato representa. */
   tree: string
   /** Ícone de traço desenhado na célula. */
   glyph: 'roots' | 'trunk' | 'branches' | 'fruit'

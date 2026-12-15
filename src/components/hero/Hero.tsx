@@ -4,6 +4,7 @@ import { useLantern } from '../../hooks/useLantern'
 import { useMagnetic } from '../../hooks/useMagnetic'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap, MEDIA, SCRAMBLE_CHARS, SplitText, useGSAP } from '../../lib/gsap'
+import { withAccent } from '../ui/Accent'
 import { ArrowRight } from '../ui/Icons'
 import { Stamp } from './Stamp'
 import './hero.css'
@@ -105,10 +106,10 @@ export function Hero() {
           </p>
 
           <h1 className="hero__title display">
-            <span className="sr-only">Yggdrasil: {HERO.title.join(' ')}</span>
-            {HERO.title.map((line, i) => (
+            <span className="sr-only">Mandacaru: {HERO.title.join(' ')}</span>
+            {HERO.title.map((line) => (
               <span key={line} className="hero__line" aria-hidden="true">
-                <span className={`hero__line-in ${i === 1 ? 'is-accent' : ''}`}>{line}</span>
+                <span className="hero__line-in">{withAccent(line, HERO.accent)}</span>
               </span>
             ))}
           </h1>
@@ -133,7 +134,7 @@ export function Hero() {
             <img
               className="hero__img"
               src="/hero/retrato.webp"
-              alt="Alexandre Lima, fundador e desenvolvedor da Yggdrasil"
+              alt="Alexandre Lima, fundador e diretor criativo do Mandacaru"
               width="1086"
               height="1448"
               // React 18 ainda não conhece fetchPriority: o atributo vai em minúsculas, como no HTML
