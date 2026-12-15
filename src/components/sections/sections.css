@@ -98,9 +98,14 @@
 .journey--pinned .journey__sticky { position: relative; height: 100dvh; padding-top: calc(var(--nav-h) + 6px); overflow: hidden; }
 .journey__top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .journey__hint { color: var(--tq); }
+.journey__motion { min-height: 44px; padding: 0 18px; background: var(--tq); color: var(--navy); border: 0; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.journey__motion:hover { background: var(--gold-light); }
+@media (max-width: 560px) { .journey__motion + .journey__hint { display: none; } }
 .journey__viewport { flex: 1; min-height: 0; display: flex; align-items: center; }
 .journey--native .journey__viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
 .journey--native .journey__viewport::-webkit-scrollbar { display: none; }
+/* Com mouse não dá para "deslizar": a barra de rolagem precisa aparecer. */
+@media (hover: hover) and (pointer: fine) { .journey--native .journey__viewport { scrollbar-width: thin; scrollbar-color: var(--tq) transparent; } }
 .journey__track { display: flex; gap: 28px; padding-inline: var(--pad); will-change: transform; width: max-content; align-items: stretch; }
 .journey--pinned .journey__track { height: min(58vh, 520px); }
 

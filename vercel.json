@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "yggdrasil-site-five.vercel.app" }],
+      "destination": "https://mandacaru-estudio.vercel.app/:path*",
+      "permanent": true
+    }
+  ]
+}

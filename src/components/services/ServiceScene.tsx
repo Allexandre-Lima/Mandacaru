@@ -1,6 +1,6 @@
 import { useRef, type ReactNode } from 'react'
 import type { Service } from '../../data/types'
-import { gsap, MEDIA, useGSAP } from '../../lib/gsap'
+import { gsap, useGSAP } from '../../lib/gsap'
 
 /**
  * Cenas animadas dos serviços: "interfaces vivas em traço dourado".
@@ -13,7 +13,7 @@ import { gsap, MEDIA, useGSAP } from '../../lib/gsap'
  *    painel sai da tela, para não gastar processamento.
  * Visibilidade via IntersectionObserver: funciona tanto na travessia fixa (trilho movido por transform)
  * quanto no trilho nativo do celular.
- * Movimento reduzido: só a cena final, parada.
+ * Movimento reduzido: só a cena final, parada, até a pessoa ligar a animação (ver Services).
  * Toda a cena é decorativa (aria-hidden): o texto do painel já descreve o serviço.
  */
 
@@ -434,41 +434,36 @@ const SCENES: Record<Service['id'], { Art: () => JSX.Element; make: SceneFactory
 /**
  * Cena animada de um serviço (SVG decorativo + animação GSAP).
  * @param id Id do serviço (mesmo de SERVICES em src/data/site.ts).
+ * @param animate Libera a montagem e o ciclo; sem ele, a cena fica parada no estado final.
  */
-export function ServiceScene({ id }: { id: Service['id'] }) {
+export function ServiceScene({ id, animate }: { id: Service['id']; animate: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const { Art, make } = SCENES[id]
 
   useGSAP(
     () => {
       const root = ref.current
-      if (!root) return
+      if (!root || !animate) return
       const q = (sel: string) => gsap.utils.toArray<Element>(sel, root)
-      const mm = gsap.matchMedia()
-
-      mm.add(MEDIA.motion, () => {
-        const { build, loop } = make(q)
-        let built = false
-        build.eventCallback('onComplete', () => {
-          built = true
-          loop.play()
-        })
-        const io = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) {
-              if (!built) build.play()
-              else loop.resume()
-            } else if (built) loop.pause()
-          },
-          { threshold: 0.35 },
-        )
-        io.observe(root)
-        return () => io.disconnect()
+      const { build, loop } = make(q)
+      let built = false
+      build.eventCallback('onComplete', () => {
+        built = true
+        loop.play()
       })
-
-      return () => mm.revert()
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            if (!built) build.play()
+            else loop.resume()
+          } else if (built) loop.pause()
+        },
+        { threshold: 0.35 },
+      )
+      io.observe(root)
+      return () => io.disconnect()
     },
-    { scope: ref },
+    { scope: ref, dependencies: [animate], revertOnUpdate: true },
   )
 
   return (
