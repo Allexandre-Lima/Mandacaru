@@ -22,7 +22,7 @@ npm run preview  # serve dist/
 
 ## Publicação
 
-- Produção: https://mandacaru-estudio.vercel.app (projeto `mandacaru-site` na Vercel; o endereço antigo yggdrasil-site-five.vercel.app continua ativo).
+- Produção: https://mandacaru-estudio.vercel.app (projeto `mandacaru-estudio` na Vercel; o endereço antigo yggdrasil-site-five.vercel.app continua ativo).
 - `SITE_URL` na Vercel (produção) fixa o endereço canônico do SEO.
 
 ## Documentos (artifacts)

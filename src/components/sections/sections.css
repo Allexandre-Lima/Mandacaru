@@ -79,7 +79,7 @@
 /* Com imagem, o número sobe e diminui para não cobrir o print do site */
 .pcard__art.has-image .pcard__num { top: 8px; bottom: auto; font-size: clamp(44px, 4.4vw, 60px); -webkit-text-stroke-width: 1.2px; }
 .pcard__status { position: absolute; z-index: 1; right: 16px; top: 16px; padding: 6px 10px; background: var(--tq); color: var(--navy); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.pcard__status[data-status='conceito'], .pcard__status[data-status='experimental'] { background: #e9ddc5; }
+.pcard__status[data-status='previa'], .pcard__status[data-status='conceito'], .pcard__status[data-status='experimental'] { background: #e9ddc5; }
 .pcard__status[data-status='desenvolvimento'] { background: #2a2622; color: #e9ddc5; }
 .pcard__body { display: flex; flex-direction: column; gap: 10px; padding: 24px 24px 28px; flex: 1; }
 .pcard__cat { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--vi); }
@@ -331,11 +331,7 @@ a.contact__cta:hover { background: var(--gold-light); }
 .contact__cta h2 { font-size: clamp(22px, 2.4vw, 34px); }
 .contact__go { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border: 2px solid var(--navy); border-radius: 50%; transition: background .3s, color .3s, transform .4s var(--ease); }
 .contact__cta:hover .contact__go, .contact__cta:focus-visible .contact__go { background: var(--navy); color: var(--cy); transform: rotate(45deg); }
-.contact__logo { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
-.contact__art { width: clamp(70px, 7vw, 104px); height: auto; flex: none; }
-.contact__word { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 3.8vw, 56px); line-height: .9; text-transform: uppercase; color: var(--papel); }
-.contact__word span { display: block; margin-top: 8px; font-size: .42em; font-weight: 700; letter-spacing: .02em; }
-.contact__word .accent { color: var(--terra); }
+.contact__logo img { width: clamp(200px, 19vw, 270px); height: auto; }
 .contact__cta .accent { color: var(--preto); }
 .contact__info h3 { margin-bottom: 16px; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--tq); }
 .contact__info ul { margin-bottom: 22px; }
@@ -351,7 +347,7 @@ a.contact__cta:hover { background: var(--gold-light); }
 @media (max-width: 1000px) { .contact__inner { grid-template-columns: 1fr; } }
 
 .footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; min-height: 84px; font-size: 11px; color: #5f5c55; }
-.footer img { width: 28px; height: 28px; }
+.footer img { width: auto; height: 48px; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
 .footer a:hover { color: var(--vi); }
 

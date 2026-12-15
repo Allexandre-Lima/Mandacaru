@@ -82,7 +82,7 @@ export function jsonLd() {
         slogan: BUSINESS.slogan,
         description: SITE.description,
         url: SITE_URL,
-        logo: `${SITE_URL}/marca/monograma.png`,
+        logo: `${SITE_URL}/marca/simbolo.png`,
         image: `${SITE_URL}${SITE.ogImage}`,
         email: BUSINESS.email,
         telephone: BUSINESS.telephone,

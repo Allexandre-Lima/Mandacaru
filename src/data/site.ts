@@ -158,6 +158,17 @@ export const PROJECTS: Project[] = [
     demoUrl: 'https://leticia-cardoso-tattoo.vercel.app/',
   },
   {
+    id: 'alana-bebber',
+    name: 'Alana Bebber',
+    category: 'Prévia · site de tatuadora',
+    summary:
+      'Herbário de pele: portfólio de tatuagem fine line em Curitiba, com as favoritas numa guirlanda 3D, coleção filtrada por estilo e orçamento pelo WhatsApp.',
+    status: 'previa',
+    tech: ['three.js', 'GSAP', 'Vercel'],
+    image: '/projetos/alana-bebber.webp',
+    demoUrl: 'https://alana-bebber.vercel.app/',
+  },
+  {
     id: 'eficiclima',
     name: 'Eficiclima',
     category: 'Cliente · site institucional',
@@ -174,6 +185,7 @@ export const PROJECTS: Project[] = [
 export const PROJECT_STATUS_LABEL = {
   concluido: 'Concluído',
   publicado: 'Publicado',
+  previa: 'Prévia',
   desenvolvimento: 'Em desenvolvimento',
   experimental: 'Experimental',
   conceito: 'Conceito',

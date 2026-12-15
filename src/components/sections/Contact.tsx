@@ -47,13 +47,7 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1} className="contact__logo">
-          <img className="contact__art" src="/marca/cacto-arco.webp" alt="" width="480" height="611" loading="lazy" />
-          <p className="contact__word">
-            Mandacaru
-            <span>
-              estúdio de <em className="accent">criação</em>
-            </span>
-          </p>
+          <img src="/marca/logo-vertical-claro.svg" alt="Mandacaru, estúdio de criação" width="2161" height="2193" loading="lazy" />
         </Reveal>
 
         <Reveal delay={0.2} className="contact__info">

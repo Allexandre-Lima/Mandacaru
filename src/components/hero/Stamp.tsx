@@ -1,7 +1,7 @@
 import { HERO } from '../../data/site'
 
 /**
- * Carimbo circular do hero: texto em órbita (SVG textPath) e o cacto em xilogravura no centro.
+ * Carimbo circular do hero: texto em órbita (SVG textPath) e o símbolo oficial no centro.
  * Decorativo (aria-hidden): o mesmo texto já aparece no eyebrow do hero.
  */
 export function Stamp() {
@@ -19,7 +19,7 @@ export function Stamp() {
           </textPath>
         </text>
       </svg>
-      <img className="stamp__art" src="/marca/cacto-arco.webp" alt="" width="480" height="611" />
+      <img className="stamp__art" src="/marca/simbolo-claro.svg" alt="" width="2000" height="2733" />
     </div>
   )
 }

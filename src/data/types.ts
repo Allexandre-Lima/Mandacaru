@@ -8,7 +8,7 @@ export type SkillStatus = 'pratico' | 'desenvolvimento' | 'aprendizado'
 /** Situação de um serviço oferecido. */
 export type ServiceStatus = 'disponivel' | 'desenvolvimento' | 'estruturacao'
 /** Situação de um projeto do portfólio. */
-export type ProjectStatus = 'concluido' | 'publicado' | 'desenvolvimento' | 'experimental' | 'conceito'
+export type ProjectStatus = 'concluido' | 'publicado' | 'previa' | 'desenvolvimento' | 'experimental' | 'conceito'
 
 /** Ícones funcionais de reserva para ferramentas sem logotipo (ver ToolIcon). */
 export type Glyph = 'code' | 'video' | 'palette'

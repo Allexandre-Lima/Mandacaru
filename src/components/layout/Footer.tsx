@@ -8,7 +8,7 @@ export function Footer() {
 
   return (
     <footer className="footer container">
-      <img src="/marca/monograma.png" alt="Mandacaru" width="28" height="28" />
+      <img src="/marca/logo-horizontal.svg" alt="Mandacaru, estúdio de criação" width="2690" height="810" loading="lazy" />
       <span>© {year} Mandacaru Estúdio de Criação. Todos os direitos reservados.</span>
       <a href="#inicio">Voltar ao topo ↑</a>
     </footer>

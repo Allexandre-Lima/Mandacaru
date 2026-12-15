@@ -131,12 +131,12 @@ A mesma do vídeo de apresentação. Posicionamento: "Design que floresce onde n
 
 - **Paleta:** preto `#171513`, papel `#E9DDC5`, terracota `#C66A43`, ouro `#C9A45B`, cinza `#B9AD97`. Tokens em `src/styles/base.css` (`--preto`, `--papel`, `--terra`, `--ouro`, `--cinza`; `--terra-ink` é a terracota escura para texto sobre o papel). Os nomes antigos (`--navy`, `--tq`, `--vi`, `--cy`, `--ivory`…) apontam para esses tokens.
 - **Tipografia:** Barlow Condensed nos títulos, Barlow no texto e Crimson Text itálico na palavra de destaque (classe `.accent`, helper `withAccent` em `components/ui/Accent.tsx`).
-- **Grafismo:** hachura diagonal (`--hatch`, `--hatch-light`) e o cacto em xilogravura.
+- **Grafismo:** hachura diagonal (`--hatch`, `--hatch-light`) e o símbolo oficial (cacto em xilogravura).
 
 ## Assets (`public/`)
 
-- `marca/monograma.png`: o M da marca (logo da navbar, rodapé e JSON-LD); `favicon.png` e `marca/apple-touch-icon.png` saem dele.
-- `marca/cacto-arco.webp`: cacto em xilogravura (traço papel com fundo transparente), recortado do vídeo. **Provisório**: trocar pelo arquivo vetorial original quando houver.
+- `marca/logo-horizontal.svg` (navbar e rodapé), `marca/logo-vertical-claro.svg` (contato) e `marca/simbolo-claro.svg` (carimbo do hero): identidade oficial, vetorizada a partir dos PNGs aprovados.
+- `favicon.png`, `marca/apple-touch-icon.png`, `marca/simbolo.png` (JSON-LD) e `og/mandacaru-og.jpg`: gerados da mesma identidade; ficam em bitmap porque iOS, buscadores e redes sociais não aceitam SVG bem.
 - `projetos/*.webp`: capturas dos sites publicados.
 - `icons/*.svg`: logotipos das ferramentas (Simple Icons CC0; ChatGPT via Font Awesome CC BY 4.0). Licenças em `icons/LICENCAS.md`. O Google Flow usa um ícone de vídeo (não há logotipo no Devicon).
 - `hero/retrato.webp`: retrato do fundador (recorte).

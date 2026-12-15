@@ -45,10 +45,7 @@ export function Navbar() {
     <header className={`nav ${scrolled || open ? 'nav--solid' : ''}`}>
       <div className="nav__bar container">
         <a href="#inicio" className="nav__logo" aria-label="Mandacaru, estúdio de criação: início">
-          <img src="/marca/monograma.png" alt="" width="34" height="34" />
-          <span className="nav__word" aria-hidden="true">
-            Mandacaru <em className="accent">estúdio de criação</em>
-          </span>
+          <img src="/marca/logo-horizontal.svg" alt="" width="2690" height="810" />
         </a>
 
         {/* Desktop: links em linha */}
