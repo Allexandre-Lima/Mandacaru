@@ -20,6 +20,11 @@ npm run preview  # serve dist/
 - Paleta e tokens em `src/styles/base.css`. Não reativar `.container` do Tailwind.
 - Cada arquivo abre com um comentário explicando o que faz; mantenha esse padrão.
 
+## Publicação
+
+- Produção: https://mandacaru-estudio.vercel.app (projeto `mandacaru-site` na Vercel; o endereço antigo yggdrasil-site-five.vercel.app continua ativo).
+- `SITE_URL` na Vercel (produção) fixa o endereço canônico do SEO.
+
 ## Documentos (artifacts)
 
 - Plano de identidade, SEO e seções: https://claude.ai/artifact/WgLkp4eXL2UMvLNQNz3YrJ
