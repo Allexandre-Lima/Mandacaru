@@ -1,8 +1,6 @@
 import { useRef, useState } from 'react'
-import { flushSync } from 'react-dom'
 import { SERVICES, SERVICE_STATUS_LABEL } from '../../data/site'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { gsap, MEDIA, ScrollSmoother, ScrollTrigger, useGSAP } from '../../lib/gsap'
 import { ArrowRight, ServiceIcon } from '../ui/Icons'
 import { ServiceScene } from '../services/ServiceScene'
@@ -20,16 +18,10 @@ const pad = (n: number) => String(n).padStart(2, '0')
  * Travessia com ScrollTrigger: a seção fica fixa e a rolagem vertical empurra o trilho de serviços,
  * como navegar por um mapa. Cada painel encaixa ao parar de rolar (snap), o conteúdo entra em camadas
  * e o número grande corre em parallax. A rota embaixo acompanha o progresso.
- * Em telas pequenas ou com movimento reduzido, vira um trilho nativo com snap (sem travar a página).
- * Com movimento reduzido no sistema, nada se move sozinho, mas um botão deixa a pessoa ligar a animação só aqui.
+ * Em telas pequenas, vira um trilho nativo com snap (sem travar a página).
  */
 export function Services() {
-  const reduced = useReducedMotion()
-  const motion = useMediaQuery(MEDIA.motion)
-  const wide = useMediaQuery(`(min-width: ${PIN_MIN_WIDTH}px)`)
-  const [optIn, setOptIn] = useState(false)
-  const animate = motion || optIn
-  const pinned = wide && animate
+  const pinned = useMediaQuery(`${MEDIA.motion} and (min-width: ${PIN_MIN_WIDTH}px)`)
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
@@ -118,16 +110,6 @@ export function Services() {
     { scope: sectionRef, dependencies: [pinned], revertOnUpdate: true },
   )
 
-  /** Liga ou desliga a animação e volta ao começo da seção: a fixação muda a altura da página. */
-  const toggleMotion = () => {
-    flushSync(() => setOptIn((v) => !v))
-    const section = sectionRef.current
-    if (!section) return
-    const box = section.closest('.pin-spacer')
-    if (box) window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY, behavior: 'instant' })
-    else section.scrollIntoView({ behavior: 'instant' })
-  }
-
   return (
     <section id="servicos" ref={sectionRef} className={`journey ${pinned ? 'journey--pinned' : 'journey--native'}`}>
       <div className="journey__sticky">
@@ -135,11 +117,6 @@ export function Services() {
           <span className="journey__count">
             {pad(active + 1)} / {pad(total)}
           </span>
-          {reduced && (
-            <button type="button" className="journey__motion" onClick={toggleMotion}>
-              {optIn ? 'Parar animação' : 'Ver com animação'}
-            </button>
-          )}
           <span className="journey__hint">{pinned ? 'Role para atravessar' : 'Deslize para os lados'} →</span>
         </div>
 
@@ -168,7 +145,7 @@ export function Services() {
                   <h3 className="display">{s.title}</h3>
                   <p>{s.text}</p>
                 </div>
-                <ServiceScene id={s.id} animate={animate} />
+                <ServiceScene id={s.id} />
               </article>
             ))}
           </div>

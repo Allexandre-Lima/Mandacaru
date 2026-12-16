@@ -109,7 +109,3 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn svg { transition: transform 0.35s var(--ease); }
 .btn:hover svg { transform: translate(2px, -2px); }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-}

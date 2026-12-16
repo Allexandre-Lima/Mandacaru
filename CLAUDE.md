@@ -16,7 +16,7 @@ npm run preview  # serve dist/
 - Todo conteúdo fica em `src/data/site.ts` (SEO em `src/data/seo.ts`). Componentes só leem dali.
 - Conteúdo: nenhuma competência sem evidência, sem percentuais, projetos operacionais só com autorização.
 - GSAP sempre importado de `src/lib/gsap.ts`. Animações em `useGSAP` com `scope`; callbacks tardios com `contextSafe`.
-- Respeitar `prefers-reduced-motion` (só opacidade muda).
+- Animações sempre ativas, mesmo com `prefers-reduced-motion` (decisão do estúdio). A regra fica em `MEDIA`, em `src/lib/gsap.ts`.
 - Paleta e tokens em `src/styles/base.css`. Não reativar `.container` do Tailwind.
 - Cada arquivo abre com um comentário explicando o que faz; mantenha esse padrão.
 

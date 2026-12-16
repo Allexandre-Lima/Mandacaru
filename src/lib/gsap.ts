@@ -8,7 +8,7 @@
  *
  * Diretrizes de movimento seguidas no projeto (GSAP + Emil Kowalski):
  * - Animações nascem dentro de useGSAP (limpeza automática) e com `scope` no componente.
- * - Movimento só com `prefers-reduced-motion: no-preference`; com movimento reduzido, apenas opacidade.
+ * - As animações ficam sempre ativas, mesmo com "reduzir movimento" ligado no sistema (decisão do estúdio).
  * - Efeitos que dependem de cursor (ímã, parallax, rolagem suave) só com ponteiro fino.
  */
 import { useGSAP } from '@gsap/react'
@@ -27,10 +27,10 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, ScrollSmoother, SplitText, ScrambleT
  * Centralizadas aqui para que a regra "quando animar" seja a mesma no site inteiro.
  */
 export const MEDIA = {
-  /** O usuário não pediu menos movimento: animações completas liberadas. */
-  motion: '(prefers-reduced-motion: no-preference)',
-  /** O usuário pediu menos movimento: só trocas de opacidade, sem deslocamento. */
-  reduce: '(prefers-reduced-motion: reduce)',
+  /** Sempre casa (tem de vir primeiro ao combinar: 'all and (...)'). Para voltar a respeitar o sistema: '(prefers-reduced-motion: no-preference)'. */
+  motion: 'all',
+  /** Nunca casa. Para voltar a respeitar o sistema: '(prefers-reduced-motion: reduce)'. */
+  reduce: 'not all',
   /** Mouse ou trackpad (há hover real): ímã, parallax e rolagem suave. */
   finePointer: '(hover: hover) and (pointer: fine)',
 } as const

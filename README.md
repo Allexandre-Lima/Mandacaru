@@ -47,7 +47,7 @@ src/
 │  └─ types.ts              tipos do conteúdo
 ├─ hooks/
 │  ├─ useMediaQuery.ts      acompanha uma media query
-│  ├─ useReducedMotion.ts   "reduzir movimento" do sistema
+│  ├─ useReducedMotion.ts   hoje sempre false (animações sempre ativas)
 │  ├─ useActiveSection.ts   seção visível (destaque da navbar)
 │  ├─ useLantern.ts         luz do retrato do hero (GSAP quickTo)
 │  ├─ useMagnetic.ts        efeito ímã do botão (GSAP quickTo)
@@ -70,7 +70,7 @@ GSAP 3 e todos os plugins são gratuitos, inclusive para uso comercial. Tudo é 
 
 - **Rolagem suave** (`components/layout/SmoothScroll.tsx`): GSAP ScrollSmoother no site inteiro, só com mouse/trackpad. No toque a rolagem fica nativa, que é a mais fluida no celular. Links de âncora deslizam até a seção, descontando a navbar. `data-speed` / `data-lag` em qualquer elemento criam profundidade.
 - **Abertura do hero** (`Hero.tsx`): uma linha do tempo só (bloco, selo decodificado com ScrambleText, título letra a letra com SplitText, retrato, luz, texto e botão), parallax leve com o mouse e carimbo girando.
-- **Serviços** (`Services.tsx`): travessia com ScrollTrigger. A seção fica fixa e a rolagem vertical empurra o trilho; cada painel encaixa ao parar (snap), o conteúdo entra em camadas (`containerAnimation`), o número grande corre em parallax e o trilho inclina levemente com a velocidade. Abaixo de 901px ou com movimento reduzido vira um trilho nativo com snap. Com movimento reduzido, o botão "Ver com animação" liga a travessia e as cenas só nesta seção.
+- **Serviços** (`Services.tsx`): travessia com ScrollTrigger. A seção fica fixa e a rolagem vertical empurra o trilho; cada painel encaixa ao parar (snap), o conteúdo entra em camadas (`containerAnimation`), o número grande corre em parallax e o trilho inclina levemente com a velocidade. Abaixo de 901px vira um trilho nativo com snap.
 - **Cenas dos serviços** (`services/ServiceScene.tsx`): cada serviço tem uma pequena tela em traço dourado (site, editor, fluxo de automação, jogo, prancheta). Ela se monta ao entrar na tela (DrawSVG) e depois segue viva num ciclo sutil (MotionPath, cursor, personagem); pausa fora da tela (IntersectionObserver).
 - **Sobre** (`About.tsx` e `AboutFacts.tsx`): título letra a letra por máscara (SplitText), retrato abrindo como cortina, linha de "seiva" que cresce com a rolagem, parágrafos linha a linha com sublinhado dourado nos trechos-chave, princípio que acende palavra por palavra e nome decodificado. A faixa de fatos mostra as quatro partes da árvore e acende com a seiva.
 - **Processo** (`Process.tsx`): rota dourada da raiz ao fruto, com `scrub`; cada fase acende quando a rota chega nela.
@@ -84,8 +84,8 @@ Boas práticas seguidas:
 - Animações nascem em `useGSAP` com `scope`, então são limpas sozinhas ao desmontar.
 - Callbacks criados depois (eventos) usam `contextSafe`.
 - `gsap.quickTo` para tudo que segue o cursor (um tween reaproveitado, sem criar objetos por evento).
-- `gsap.matchMedia` separa desktop, toque e movimento reduzido.
-- Diretrizes de Emil Kowalski: cada animação tem um papel (principal, apoio, decoração), curvas próprias, nada nasce de `scale(0)`, e com movimento reduzido só a opacidade muda.
+- `gsap.matchMedia` separa desktop e toque.
+- Diretrizes de Emil Kowalski: cada animação tem um papel (principal, apoio, decoração), curvas próprias, nada nasce de `scale(0)`.
 
 ## Vídeo de apresentação
 
@@ -93,7 +93,7 @@ A seção "O estúdio em 30 segundos" (`BrandVideo.tsx`) mostra `public/video/ap
 
 - O arquivo só baixa quando a pessoa chega perto da seção (`preload="none"`).
 - Toca mudo e em loop enquanto ao menos metade do vídeo está na tela; pausa ao sair.
-- Com movimento reduzido nada toca sozinho; os controles nativos ficam disponíveis.
+- Os controles nativos ficam disponíveis para pausar.
 - Para trocar o vídeo, substitua o MP4 (H.264 para tocar em todos os navegadores) e a capa.
 
 ## Responsividade
@@ -123,7 +123,7 @@ Observação: o utilitário `.container` do Tailwind está desligado em `tailwin
 - Link "Pular para o conteúdo", foco visível, navbar com `aria-current` na seção ativa.
 - Menu mobile com `aria-expanded` / `aria-controls`, fecha com Escape.
 - Ícones decorativos com `aria-hidden`; estágios das habilidades lidos por texto oculto (`.sr-only`).
-- `prefers-reduced-motion`: sem deslocamentos, sem rolagem suave, lanterna parada no rosto.
+- `prefers-reduced-motion`: ignorado de propósito, as animações ficam sempre ativas. Para voltar a respeitar, ver `MEDIA` em `src/lib/gsap.ts`.
 
 ## Identidade (Mandacaru)
 

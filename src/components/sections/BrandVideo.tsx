@@ -13,7 +13,7 @@ const VIDEO = { src: '/video/apresentacao-mandacaru.mp4', poster: '/video/aprese
  * - O vídeo não tem trilha, então toca mudo sozinho quando ao menos metade dele está na tela
  *   e pausa ao sair (IntersectionObserver), sem gastar bateria fora da vista.
  * - `preload="none"` com capa: os 2,5 MB só baixam quando a pessoa chega perto da seção.
- * - Com movimento reduzido nada toca sozinho; os controles nativos ficam disponíveis.
+ * - Os controles nativos ficam disponíveis para pausar.
  */
 export function BrandVideo() {
   const videoRef = useRef<HTMLVideoElement>(null)

@@ -59,7 +59,3 @@
   .stamp { left: 0; bottom: 8%; }
   .hero__side { display: none; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__eyebrow i { animation: none; }
-}

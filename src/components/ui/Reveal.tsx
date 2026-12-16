@@ -15,7 +15,6 @@ interface RevealProps {
  * - Usa IntersectionObserver: barato, sem laço de rolagem e independente do GSAP.
  *   Para entradas simples isso basta; o GSAP fica reservado para coreografias (hero, Serviços).
  * - O atraso vai na variável CSS `--d`, lida pela transição em base.css.
- * - Com prefers-reduced-motion, o CSS mostra tudo sem deslocamento.
  *
  * @example
  * <Reveal as="li" delay={0.08}>…</Reveal>
