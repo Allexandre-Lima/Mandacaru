@@ -173,11 +173,11 @@ export const PROJECTS: Project[] = [
     name: 'Eficiclima',
     category: 'Cliente · site institucional',
     summary:
-      'Site de uma empresa de ar-condicionado em Curitiba: venda, locação, assinatura e manutenção, com guia de BTUs, dúvidas frequentes e orçamento direto pelo WhatsApp.',
+      'Site de uma empresa de ar-condicionado em Curitiba: um split em 3D que se desmonta na rolagem, uma página para cada serviço e orçamento direto pelo WhatsApp.',
     status: 'publicado',
-    tech: ['Site responsivo', 'SEO local', 'Vercel'],
+    tech: ['three.js', 'GSAP', 'SEO local'],
     image: '/projetos/eficiclima.webp',
-    demoUrl: 'https://eficiclima.vercel.app/',
+    demoUrl: 'https://www.eficiclima.com.br/',
   },
 ]
 
